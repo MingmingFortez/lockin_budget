@@ -1,0 +1,32 @@
+const explainBtn = document.getElementById("explainBtn");
+const codeInput = document.getElementById("codeInput");
+const levelSelect = document.getElementById("levelSelect");
+const output = document.getElementById("output");
+
+explainBtn.addEventListener("click", async () => {
+  const code = codeInput.value;
+  const level = levelSelect.value;
+
+  output.textContent = "Loading...";
+
+  try {
+    const response = await fetch("/explain", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json"
+      },
+      body: JSON.stringify({ code, level })
+    });
+
+    const data = await response.json();
+
+    if (data.error) {
+      output.textContent = data.error;
+      return;
+    }
+
+    output.textContent = data.explanation;
+  } catch (error) {
+    output.textContent = "Failed to get explanation.";
+  }
+});
