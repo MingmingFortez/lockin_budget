@@ -7,21 +7,48 @@
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
-  <main class="app">
-    <section class="card">
-      <h1>AI Code Explainer</h1>
-      <p>Paste code and get a beginner-friendly explanation.</p>
+  <main class="page">
+    <section class="app-card">
+      <div class="header">
+        <div class="top-bar">
+          <span class="badge">Learning Tool</span>
 
-      <textarea id="codeInput" placeholder="Paste code here..."></textarea>
+          <button id="themeToggle" class="theme-toggle" type="button">
+            <span class="toggle-icon">🌙</span>
+            <span class="toggle-text">Lights Off</span>
+          </button>
+        </div>
 
-      <select id="levelSelect">
-        <option value="beginner">Beginner</option>
-        <option value="intermediate">Intermediate</option>
-      </select>
+        <h1>AI Code Explainer</h1>
+        <p class="subtitle">
+          Paste your code below and get a clear, beginner-friendly explanation.
+        </p>
+      </div>
 
-      <button id="explainBtn">Explain Code</button>
+      <div class="input-section">
+        <label for="codeInput">Code</label>
+        <textarea id="codeInput" placeholder="Paste your code here..."></textarea>
+      </div>
 
-      <pre id="output">Your explanation will appear here.</pre>
+      <div class="controls-row">
+        <div class="control-group">
+          <label for="levelSelect">Explanation Level</label>
+          <select id="levelSelect">
+            <option value="beginner">Beginner</option>
+            <option value="intermediate">Intermediate</option>
+          </select>
+        </div>
+
+        <div class="button-group">
+          <label class="fake-label"> </label>
+          <button id="explainBtn" type="button">Explain Code</button>
+        </div>
+      </div>
+
+      <div class="output-section">
+        <label for="output">Explanation</label>
+        <pre id="output">Your explanation will appear here.</pre>
+      </div>
     </section>
   </main>
 
